@@ -119,6 +119,7 @@ class ElniWorkOrder(models.Model):
                     "approved_by": False,
                 }
             )
+        wos._refresh_readiness()
         return {
             "type": "ir.actions.client",
             "tag": "display_notification",
