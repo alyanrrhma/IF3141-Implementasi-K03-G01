@@ -21,11 +21,16 @@ class ElniKpiDashboard(models.TransientModel):
     reprint_rate = fields.Float(string="Rasio Reprint (%)", compute="_compute_kpi")
     material_total = fields.Float(string="Total Pemakaian Bahan", compute="_compute_kpi")
     material_html = fields.Html(string="Pemakaian per Bahan", compute="_compute_kpi", sanitize=False)
+    target_on_time_rate = fields.Float(string="Target Ketepatan Waktu (%)", compute="_compute_kpi")
+    target_reprint_rate = fields.Float(string="Batas Maksimal Reprint (%)", compute="_compute_kpi")
+    on_time_status = fields.Char(string="Status Ketepatan Waktu", compute="_compute_kpi")
+    reprint_status = fields.Char(string="Status Reprint", compute="_compute_kpi")
 
     @api.depends("date_from", "date_to", "location_id")
     def _compute_kpi(self):
         wo_model = self.env["elni.work.order"]
         mat_model = self.env["elni.work.order.material"]
+        setting = self.env["elni.setting"]._get()
         for rec in self:
             start = fields.Datetime.to_datetime(rec.date_from) if rec.date_from else False
             end = fields.Datetime.to_datetime(rec.date_to) + timedelta(days=1) if rec.date_to else False
@@ -48,6 +53,17 @@ class ElniKpiDashboard(models.TransientModel):
             rec.wo_count = total
             rec.reprint_count = reprints
             rec.reprint_rate = (reprints / total * 100.0) if total else 0.0
+            # Bandingkan capaian dengan target KPI dari Pengaturan.
+            rec.target_on_time_rate = setting.target_on_time_rate
+            rec.target_reprint_rate = setting.target_reprint_rate
+            rec.on_time_status = (
+                "Belum ada data" if not done
+                else "Tercapai" if rec.on_time_rate >= setting.target_on_time_rate else "Belum tercapai"
+            )
+            rec.reprint_status = (
+                "Belum ada data" if not total
+                else "Tercapai" if rec.reprint_rate <= setting.target_reprint_rate else "Melebihi batas"
+            )
             mat_dom = [("work_order_id.state", "=", "done")] + loc
             if start:
                 mat_dom.append(("done_date", ">=", start))

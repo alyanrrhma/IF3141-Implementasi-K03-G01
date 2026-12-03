@@ -41,7 +41,8 @@ class ElniExportWizard(models.TransientModel):
                 writer.writerow([po.name, po.date, po.supplier_id.name, po.amount_total, po.state])
         if not records:
             raise UserError(_("Tidak ada data yang cocok dengan filter."))
-        records.write({"exported": True, "export_date": fields.Datetime.now()})
+        # sudo(): Chief Akunting cuma perlu menandai data terekspor, bukan mengubah dokumen pembelian.
+        records.sudo().write({"exported": True, "export_date": fields.Datetime.now()})
         self.write(
             {
                 "file": base64.b64encode(buf.getvalue().encode("utf-8")),

@@ -5,7 +5,7 @@
     "license": "LGPL-3",
     "author": "IF3141 K03 G01",
     "category": "Manufacturing",
-    "depends": ["base", "mail", "portal"],
+    "depends": ["base", "mail", "portal", "auth_totp"],
     "application": True,
     # Urutan penting: security dahulu, lalu data dasar, view, dan menu terakhir.
     "data": [

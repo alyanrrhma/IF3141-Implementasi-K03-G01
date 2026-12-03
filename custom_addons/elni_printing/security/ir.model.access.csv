@@ -70,3 +70,4 @@ access_elni_audit_log_it,elni_audit_log it,model_elni_audit_log,group_elni_it,1,
 access_elni_audit_log_mg,elni_audit_log mg,model_elni_audit_log,group_elni_management,1,0,0,0
 access_elni_backup_log_it,elni_backup_log it,model_elni_backup_log,group_elni_it,1,1,1,1
 access_elni_backup_log_mg,elni_backup_log mg,model_elni_backup_log,group_elni_management,1,0,0,0
+access_elni_kpi_dashboard_mg,elni_kpi_dashboard mg,model_elni_kpi_dashboard,group_elni_management,1,1,1,0

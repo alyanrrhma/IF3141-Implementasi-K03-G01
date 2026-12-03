@@ -105,10 +105,13 @@ class ElniWorkOrder(models.Model):
     # --------------------------------------------------------------- jadwal
     @api.model
     def action_recommend_queue(self):
-        """Urutan prioritas: cetak ulang dahulu, lalu deadline terdekat, lalu pesanan lebih lama."""
+        """Urutan prioritas: cetak ulang dahulu, lalu deadline terdekat, lalu jumlah pesanan terbesar,
+        lalu pesanan lebih lama. Kapasitas per hari diatur di Pengaturan."""
         wos = self.search([("state", "in", ("locked", "ready_to_start", "in_progress"))])
         today = fields.Date.context_today(self)
-        wos = wos.sorted(key=lambda w: (not w.is_reprint, w.deadline or today, w.id))
+        wos = wos.sorted(
+            key=lambda w: (not w.is_reprint, w.deadline or today, -sum(w.order_id.line_ids.mapped("qty")), w.id)
+        )
         capacity = max(self.env["elni.setting"]._get().daily_capacity, 1)
         for idx, wo in enumerate(wos):
             wo.write(
@@ -119,6 +122,7 @@ class ElniWorkOrder(models.Model):
                     "approved_by": False,
                 }
             )
+        wos._refresh_readiness()
         return {
             "type": "ir.actions.client",
             "tag": "display_notification",

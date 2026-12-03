@@ -18,11 +18,15 @@
                         <field name="done_count"/>
                         <field name="on_time_count"/>
                         <field name="on_time_rate" widget="progressbar"/>
+                        <field name="target_on_time_rate"/>
+                        <field name="on_time_status"/>
                     </group>
                     <group string="Reprint">
                         <field name="wo_count"/>
                         <field name="reprint_count"/>
                         <field name="reprint_rate" widget="progressbar"/>
+                        <field name="target_reprint_rate"/>
+                        <field name="reprint_status"/>
                     </group>
                 </group>
                 <group string="Pemakaian Bahan">

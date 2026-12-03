@@ -59,13 +59,13 @@ class ElniDesignPreview(models.Model):
                     "note": note or rec.note,
                 })
                 # A revision before production invalidates preview approval and locks the SPK again.
-                rec.order_id.workorder_ids.filtered(
+                rec.order_id.workorder_ids.sudo().filtered(
                     lambda wo: wo.state in ("locked", "ready_to_start")
                 ).write({"state": "locked"})
             else:
-                rec.order_id.workorder_ids._refresh_readiness()
+                rec.order_id.workorder_ids.sudo()._refresh_readiness()
             label = "disetujui" if state == "approved" else "diminta revisi"
-            rec.order_id.message_post(body=_("Preview v%(v)s %(s)s oleh %(u)s.", v=rec.version, s=label, u=self.env.user.name))
+            rec.order_id.sudo().message_post(body=_("Preview v%(v)s %(s)s oleh %(u)s.", v=rec.version, s=label, u=self.env.user.name))
             rec._audit("Preview %s" % label)
 
     def action_approve(self):
