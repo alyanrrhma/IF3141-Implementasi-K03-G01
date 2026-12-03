@@ -101,6 +101,8 @@ class ElniCustomerPortal(CustomerPortal):
                         ],
                     }
                 )
+                # UC-01 / FR-01: konfirmasi portal langsung membentuk SPK berstatus Terkunci.
+                order.action_confirm()
                 return request.redirect("/my/elni-orders/%s" % order.id)
             except (ValueError, TypeError):
                 values["error"] = _("Format jumlah atau tanggal tidak valid.")
