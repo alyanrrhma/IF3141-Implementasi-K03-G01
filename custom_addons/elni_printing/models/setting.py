@@ -11,6 +11,9 @@ class ElniSetting(models.Model):
     )
     payment_term_days = fields.Integer(string="Jatuh Tempo Invoice (hari)", default=30)
     daily_capacity = fields.Integer(string="Kapasitas SPK per Hari", default=5)
+    # Target KPI ditetapkan Manajemen (IW-08, DR-02); nilai awal mengikuti sasaran Milestone 1.
+    target_on_time_rate = fields.Float(string="Target Ketepatan Waktu (%)", default=95.0)
+    target_reprint_rate = fields.Float(string="Batas Maksimal Reprint (%)", default=5.0)
 
     @api.model
     def _get(self):

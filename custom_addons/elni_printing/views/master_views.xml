@@ -98,6 +98,10 @@
                         <field name="payment_term_days"/>
                         <field name="daily_capacity"/>
                     </group>
+                    <group string="Target KPI">
+                        <field name="target_on_time_rate"/>
+                        <field name="target_reprint_rate"/>
+                    </group>
                 </sheet>
             </form>
         </field>
