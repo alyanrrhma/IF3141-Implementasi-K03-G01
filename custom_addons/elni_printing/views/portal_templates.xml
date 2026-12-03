@@ -66,6 +66,26 @@
                         </tr>
                     </tbody>
                 </table>
+                <t t-if="invoices">
+                    <h5 class="mt-4">Invoice</h5>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr><th>Nomor</th><th>Tanggal</th><th>Jatuh Tempo</th><th class="text-end">Total (Rp)</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="invoices" t-as="inv">
+                                <td><t t-out="inv.name"/></td>
+                                <td><span t-field="inv.invoice_date"/></td>
+                                <td><span t-field="inv.due_date"/></td>
+                                <td class="text-end"><t t-out="'{:,.0f}'.format(inv.amount_total)"/></td>
+                                <td>
+                                    <span t-if="inv.state == 'paid'" class="badge text-bg-success">Lunas</span>
+                                    <span t-else="" class="badge text-bg-warning">Belum Lunas</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
                 <h5 class="mt-4">Preview Desain</h5>
                 <t t-if="not order.preview_ids">
                     <p class="text-muted">Belum ada preview desain.</p>

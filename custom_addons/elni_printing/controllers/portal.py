@@ -35,9 +35,11 @@ class ElniCustomerPortal(CustomerPortal):
         order = self._elni_get_order(order_id)
         if not order:
             return request.redirect("/my")
+        # sudo(): pelanggan portal tidak punya akses ke model invoice, tapi boleh melihat invoice pesanannya sendiri.
+        invoices = request.env["elni.invoice"].sudo().search([("order_id", "=", order.id)])
         return request.render(
             "elni_printing.portal_elni_order_detail",
-            {"order": order, "page_name": "elni_orders", "error": kw.get("error")},
+            {"order": order, "invoices": invoices, "page_name": "elni_orders", "error": kw.get("error")},
         )
 
     def _elni_decide(self, order_id, preview_id, action, note=None):
