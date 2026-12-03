@@ -136,7 +136,7 @@ class ElniStockMove(models.Model):
                 quant._update_qty(move.product_id, move.location_id, -move.qty)
                 quant._update_qty(move.product_id, move.dest_location_id, move.qty)
         locations = moves.mapped("location_id") | moves.mapped("dest_location_id")
-        self.env["elni.work.order"].search([
+        self.env["elni.work.order"].sudo().search([
             ("state", "in", ("locked", "ready_to_start")),
             ("location_id", "in", locations.ids),
         ])._refresh_readiness()
