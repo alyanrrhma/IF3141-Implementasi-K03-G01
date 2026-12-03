@@ -15,66 +15,77 @@
     <record id="demo_user_sales" model="res.users">
         <field name="name">Demo Sales</field>
         <field name="login">sales@elni.test</field>
+        <field name="email">sales@elni.test</field>
         <field name="password">demo</field>
         <field name="groups_id" eval="[(6, 0, [ref('group_elni_sales')])]"/>
     </record>
     <record id="demo_user_designer" model="res.users">
         <field name="name">Demo Designer</field>
         <field name="login">designer@elni.test</field>
+        <field name="email">designer@elni.test</field>
         <field name="password">demo</field>
         <field name="groups_id" eval="[(6, 0, [ref('group_elni_designer')])]"/>
     </record>
     <record id="demo_user_operator" model="res.users">
         <field name="name">Demo Operator</field>
         <field name="login">operator@elni.test</field>
+        <field name="email">operator@elni.test</field>
         <field name="password">demo</field>
         <field name="groups_id" eval="[(6, 0, [ref('group_elni_operator')])]"/>
     </record>
     <record id="demo_user_qa" model="res.users">
         <field name="name">Demo QA</field>
         <field name="login">qa@elni.test</field>
+        <field name="email">qa@elni.test</field>
         <field name="password">demo</field>
         <field name="groups_id" eval="[(6, 0, [ref('group_elni_qa')])]"/>
     </record>
     <record id="demo_user_logistik" model="res.users">
         <field name="name">Demo Logistik</field>
         <field name="login">logistik@elni.test</field>
+        <field name="email">logistik@elni.test</field>
         <field name="password">demo</field>
         <field name="groups_id" eval="[(6, 0, [ref('group_elni_logistik')])]"/>
     </record>
     <record id="demo_user_fm" model="res.users">
         <field name="name">Demo Manager Keuangan</field>
         <field name="login">fm@elni.test</field>
+        <field name="email">fm@elni.test</field>
         <field name="password">demo</field>
         <field name="groups_id" eval="[(6, 0, [ref('group_elni_finance_manager')])]"/>
     </record>
     <record id="demo_user_ar" model="res.users">
         <field name="name">Demo A/R Staff</field>
         <field name="login">ar@elni.test</field>
+        <field name="email">ar@elni.test</field>
         <field name="password">demo</field>
         <field name="groups_id" eval="[(6, 0, [ref('group_elni_finance_ar')])]"/>
     </record>
     <record id="demo_user_accounting" model="res.users">
         <field name="name">Demo Chief Akunting</field>
         <field name="login">akunting@elni.test</field>
+        <field name="email">akunting@elni.test</field>
         <field name="password">demo</field>
         <field name="groups_id" eval="[(6, 0, [ref('group_elni_accounting')])]"/>
     </record>
     <record id="demo_user_management" model="res.users">
         <field name="name">Demo Manajemen</field>
         <field name="login">manajemen@elni.test</field>
+        <field name="email">manajemen@elni.test</field>
         <field name="password">demo</field>
         <field name="groups_id" eval="[(6, 0, [ref('group_elni_management')])]"/>
     </record>
     <record id="demo_user_it" model="res.users">
         <field name="name">Demo IT</field>
         <field name="login">it@elni.test</field>
+        <field name="email">it@elni.test</field>
         <field name="password">demo</field>
         <field name="groups_id" eval="[(6, 0, [ref('group_elni_it')])]"/>
     </record>
     <record id="demo_user_portal" model="res.users">
         <field name="name">Demo Pelanggan B2B</field>
         <field name="login">pelanggan@elni.test</field>
+        <field name="email">pelanggan@elni.test</field>
         <field name="password">demo</field>
         <field name="partner_id" ref="demo_customer"/>
         <field name="groups_id" eval="[(6, 0, [ref('base.group_portal')])]"/>
@@ -168,7 +179,7 @@
         <field name="order_id" ref="demo_order_qc_pass"/>
         <field name="state">waiting_qc</field>
         <field name="schedule_approved" eval="True"/>
-        <field name="planned_start" eval="Date.today()"/>
+        <field name="planned_start" eval="DateTime.today().strftime('%Y-%m-%d')"/>
         <field name="start_date" eval="DateTime.now()"/>
         <field name="done_date" eval="DateTime.now()"/>
         <field name="qc_state">pending</field>
@@ -213,7 +224,7 @@
         <field name="order_id" ref="demo_order_qc_fail"/>
         <field name="state">waiting_qc</field>
         <field name="schedule_approved" eval="True"/>
-        <field name="planned_start" eval="Date.today()"/>
+        <field name="planned_start" eval="DateTime.today().strftime('%Y-%m-%d')"/>
         <field name="start_date" eval="DateTime.now()"/>
         <field name="done_date" eval="DateTime.now()"/>
         <field name="qc_state">pending</field>
