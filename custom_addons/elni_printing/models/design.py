@@ -16,10 +16,17 @@ class ElniDesignPreview(models.Model):
     state = fields.Selection(
         [("pending", "Menunggu persetujuan"), ("approved", "Disetujui"),
          ("revision", "Perlu revisi"), ("superseded", "Digantikan versi baru")],
+        string="Status",
         default="pending",
         required=True,
     )
-    uploaded_by = fields.Many2one("res.users", default=lambda self: self.env.user, readonly=True)
+    uploaded_by = fields.Many2one("res.users", string="Diunggah Oleh", default=lambda self: self.env.user, readonly=True)
+
+    @api.depends("order_id.name", "version")
+    def _compute_display_name(self):
+        # Nama yang tampil di breadcrumb dan Riwayat Revisi, misalnya "PSN/2026/0006 v2".
+        for rec in self:
+            rec.display_name = "%s v%s" % (rec.order_id.name or "", rec.version or "")
     decided_by = fields.Char(string="Diputuskan Oleh", readonly=True)
     decided_date = fields.Datetime(string="Waktu Keputusan", readonly=True)
 
@@ -94,7 +101,7 @@ class ElniRevisionNote(models.Model):
 
     order_id = fields.Many2one("elni.order", string="Pesanan", required=True, ondelete="cascade")
     preview_id = fields.Many2one("elni.design.preview", string="Preview", ondelete="set null")
-    kind = fields.Selection([("revision", "Revisi"), ("complaint", "Komplain")], required=True, default="revision")
+    kind = fields.Selection([("revision", "Revisi"), ("complaint", "Komplain")], string="Jenis", required=True, default="revision")
     note = fields.Text(string="Isi", required=True)
     recorded_by = fields.Many2one("res.users", string="Dicatat Oleh", default=lambda self: self.env.user, readonly=True)
     recorded_at = fields.Datetime(string="Waktu", default=fields.Datetime.now, readonly=True)

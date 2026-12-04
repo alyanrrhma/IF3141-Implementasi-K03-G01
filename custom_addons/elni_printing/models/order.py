@@ -25,7 +25,7 @@ class ElniOrder(models.Model):
         default=lambda self: self.env["elni.location"].search([], limit=1),
     )
     source = fields.Selection(
-        [("internal", "Internal"), ("portal", "Portal Pelanggan")], default="internal", readonly=True
+        [("internal", "Internal"), ("portal", "Portal Pelanggan")], string="Sumber", default="internal", readonly=True
     )
     line_ids = fields.One2many("elni.order.line", "order_id", string="Produk")
     amount_total = fields.Float(string="Total (Rp)", compute="_compute_amount", store=True, digits=(16, 2))
@@ -39,6 +39,7 @@ class ElniOrder(models.Model):
             ("delivered", "Diserahkan"),
             ("cancelled", "Dibatalkan"),
         ],
+        string="Status",
         default="draft",
         required=True,
         tracking=True,
@@ -48,6 +49,7 @@ class ElniOrder(models.Model):
     preview_status = fields.Selection(
         [("none", "Belum ada preview"), ("pending", "Menunggu persetujuan"),
          ("approved", "Disetujui"), ("revision", "Perlu revisi")],
+        string="Status Preview",
         compute="_compute_preview_status",
         store=True,
         tracking=True,
