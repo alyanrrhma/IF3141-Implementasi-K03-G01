@@ -19,6 +19,7 @@ class ElniWorkOrder(models.Model):
         [("locked", "Terkunci"), ("ready_to_start", "Siap dimulai"),
          ("in_progress", "Dalam pengerjaan"), ("waiting_qc", "Menunggu QC"),
          ("done", "Selesai"), ("cancelled", "Dibatalkan")],
+        string="Status",
         default="locked",
         required=True,
         tracking=True,
@@ -36,13 +37,14 @@ class ElniWorkOrder(models.Model):
     qc_ids = fields.One2many("elni.quality.check", "work_order_id", string="Quality Check")
     qc_state = fields.Selection(
         [("none", "-"), ("pending", "Menunggu QC"), ("passed", "Lolos"), ("failed", "Gagal")],
+        string="Status QC",
         default="none",
         tracking=True,
     )
     is_reprint = fields.Boolean(string="SPK Cetak Ulang", readonly=True, copy=False)
     reprint_of_id = fields.Many2one("elni.work.order", string="Cetak Ulang dari", readonly=True, copy=False)
-    start_date = fields.Datetime(readonly=True, copy=False)
-    done_date = fields.Datetime(readonly=True, copy=False)
+    start_date = fields.Datetime(string="Waktu Mulai", readonly=True, copy=False)
+    done_date = fields.Datetime(string="Waktu Selesai", readonly=True, copy=False)
     on_time = fields.Boolean(string="Tepat Waktu", compute="_compute_on_time", store=True)
 
     @api.depends("done_date", "deadline")
